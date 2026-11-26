@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+# Run one command inside soarm-dev with ROS and the workspace sourced.
+# Example: docker/rosx colcon build --symlink-install --packages-up-to soarm_bringup
+set -euo pipefail
+FLAGS=(-i)
+[ -t 0 ] && [ -t 1 ] && FLAGS=(-it)
+exec docker exec "${FLAGS[@]}" -w /home/dev/soarm_ws soarm-dev bash -c \
+  'source /opt/ros/jazzy/setup.bash; [ -f install/setup.bash ] && source install/setup.bash; exec "$@"' rosx "$@"

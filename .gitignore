@@ -1,0 +1,13 @@
+# colcon workspace artifacts (if ever built from inside the repo)
+build/
+install/
+log/
+# Python
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/
+# Editors / tooling
+.vscode/
+.idea/
+compile_commands.json
